@@ -386,3 +386,76 @@ These rules will be implemented under:
 ```
 
 during the next phase.
+
+# Rules Validation
+
+The rules under `.agents/rules` were reviewed against realistic
+maintenance tasks in the current repository.
+
+## Frontend rule validation
+
+The frontend rules apply when modifying files such as:
+
+- `frontend/src/App.tsx`
+- `frontend/src/components/`
+- `frontend/src/lib/`
+
+For example, if a new backend endpoint needs to be consumed by several
+components, the rules discourage duplicating `fetch` calls and recommend
+extracting reusable API access logic.
+
+The rules also preserve the current separation of reusable financial
+calculations under `frontend/src/lib`.
+
+## Backend rule validation
+
+The backend rules apply directly to the current structure under:
+
+`backend/app/`
+
+The current `routes.py` file already contains API routes, models,
+financial calculations and data-generation logic.
+
+The rules provide guidance for avoiding further concentration of
+responsibilities as the application grows.
+
+They also preserve the use of explicit Python types, Pydantic models and
+constrained domain values.
+
+## Testing rule validation
+
+The repository already contains backend tests under:
+
+`backend/tests/`
+
+The testing rules apply when modifying existing filters, financial
+calculations or API endpoints.
+
+For example, adding a new filter to `/api/metrics` should include tests
+for both successful filtering and invalid inputs when applicable.
+
+The deterministic-data rule also matches the existing use of a fixed
+seed for mock financial data.
+
+## Repository workflow validation
+
+The workflow rules apply to changes that affect both frontend and
+backend communication.
+
+For example, modifying the API base URL, the Vite proxy or an API route
+should be validated by running the application through Docker Compose
+and checking that the frontend can still retrieve financial data.
+
+## Refinement
+
+Generic rules such as:
+
+- "write clean code";
+- "use good naming";
+- "follow best practices";
+
+were intentionally avoided because they do not provide enough context
+to guide an AI assistant working specifically in this repository.
+
+The final rules reference actual directories, tools and architectural
+patterns present in the project.
