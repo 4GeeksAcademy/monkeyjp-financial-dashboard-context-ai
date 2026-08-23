@@ -143,3 +143,61 @@ before making significant repository changes.
 
 The repository rules describe the engineering conventions that should be
 preserved when modifying the current implementation.
+
+
+## Agent Skills Session
+
+### Skills applied
+
+- accessibility
+- vercel-react-best-practices
+- seo
+- custom financial-dashboard-data
+
+### Accessibility improvements
+
+- Added skip navigation.
+- Added live-region announcements.
+- Improved error semantics.
+- Added focus-visible styles.
+- Added reduced-motion support.
+- Improved chart accessibility with summaries and tabular alternatives.
+- Decorative icons are hidden from assistive technologies.
+
+### React performance improvements
+
+- Lazy-loaded chart components.
+- Reduced initial JavaScript bundle from approximately 587 kB to 188 kB.
+- Combined repeated KPI aggregation passes.
+- Reused Intl.NumberFormat instances.
+
+### SEO improvements
+
+- Added a descriptive document title.
+- Added a meta description.
+- Normalized viewport metadata.
+- Confirmed language and heading hierarchy were already correct.
+- Did not add robots, sitemap, canonical, or structured data because indexing intent is not confirmed.
+
+### Custom project skill
+
+Created:
+
+.skills/financial-dashboard-data/SKILL.md
+
+The skill standardizes financial data presentation while preserving numeric data and business logic.
+
+Applied improvements:
+
+- Centralized currency formatting.
+- Centralized percentage formatting.
+- Removed manual currency and percent symbol concatenation.
+- Added compact currency formatting for chart axes.
+- Added formatter tests.
+
+### Verification
+
+- npm run build passes.
+- npm run test passes with 7 tests.
+- npx eslint src passes.
+- Full npm run lint still reports two pre-existing errors in frontend/specs/api-types.ts.
