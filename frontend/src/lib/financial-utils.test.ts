@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   computeKPIs,
   computeMonthlyData,
+  formatCompactCurrency,
   formatCurrency,
   formatPercent,
 } from "./financial-utils";
@@ -108,7 +109,15 @@ describe("formatters", () => {
     expect(formatCurrency(1234.56)).toBe("$1,235");
   });
 
+  it("formats compact currency for chart ticks", () => {
+    expect(formatCompactCurrency(12000)).toBe("$12K");
+  });
+
   it("formats percent with one decimal", () => {
     expect(formatPercent(15.555)).toBe("15.6%");
+  });
+
+  it("formats percent with configurable precision", () => {
+    expect(formatPercent(15.555, 0)).toBe("16%");
   });
 });

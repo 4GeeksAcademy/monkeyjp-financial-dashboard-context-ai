@@ -11,6 +11,31 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+const compactCurrencyFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumFractionDigits: 0,
+});
+
+const percentFormatters = new Map<number, Intl.NumberFormat>();
+
+function getPercentFormatter(maximumFractionDigits: number): Intl.NumberFormat {
+  const cached = percentFormatters.get(maximumFractionDigits);
+  if (cached) {
+    return cached;
+  }
+
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "percent",
+    minimumFractionDigits: maximumFractionDigits,
+    maximumFractionDigits,
+  });
+
+  percentFormatters.set(maximumFractionDigits, formatter);
+  return formatter;
+}
+
 function toYearMonthKey(value: Date): string {
   return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}`;
 }
@@ -80,6 +105,10 @@ export function formatCurrency(value: number): string {
   return currencyFormatter.format(value);
 }
 
-export function formatPercent(value: number): string {
-  return `${value.toFixed(1)}%`;
+export function formatCompactCurrency(value: number): string {
+  return compactCurrencyFormatter.format(value);
+}
+
+export function formatPercent(value: number, maximumFractionDigits = 1): string {
+  return getPercentFormatter(maximumFractionDigits).format(value / 100);
 }

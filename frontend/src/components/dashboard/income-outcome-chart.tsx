@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardDescription } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { type MonthlyDataPoint } from '@/lib/financial-types'
-import { formatCurrency } from '@/lib/financial-utils'
+import { formatCompactCurrency, formatCurrency } from '@/lib/financial-utils'
 import {
   LineChart,
   Line,
@@ -107,7 +107,7 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
                     tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
                     axisLine={false}
                     tickLine={false}
-                    tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+                    tickFormatter={formatCompactCurrency}
                     width={48}
                   />
                   <Tooltip content={<CustomTooltip />} />
